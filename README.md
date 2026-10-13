@@ -1,16 +1,16 @@
-# Welcome to your Expo app 👋
+# Welcome to Full Circle Mobile App👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+## Features
 
-1. Install dependencies
+1. Local Map to show Local Food businesses around your city
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Reward Systems
 
    ```bash
    npx expo start
