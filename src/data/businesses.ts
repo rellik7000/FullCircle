@@ -13,6 +13,8 @@ export type Business = {
   rating: number;
   prepMinutes: number; // earliest pickup = now + prepMinutes
   hours: { open: number; close: number }; // 24h clock, whole hours
+  latitude: number; // map position, e.g. copied from Google Maps
+  longitude: number;
   image: string;
   menu: MenuItem[];
 };
@@ -22,13 +24,14 @@ const img = (seed: string) => `https://picsum.photos/seed/${seed}/800/500`;
 
 export const BUSINESSES: Business[] = [
   {
-    //add La Chancla and then a sub category of all the businesses on there. This would make it so much easier for pickup especially since it gets packed and usually no parking space. Have la chancla and then more businesses and then the customers ia able to slect a businesss and order thier food. 
     id: 'abuelas',
     name: "Abuela's Kitchen",
     cuisine: 'Mexican',
     rating: 4.8,
     prepMinutes: 20,
     hours: { open: 11, close: 20 },
+    latitude: 34.0407,
+    longitude: -118.2468,
     image: img('abuelas'),
     menu: [
       { id: 'ab-1', category: 'Mains', name: 'Carnitas tacos', description: 'Three slow-braised pork tacos with onion and cilantro.', price: 12.5 },
@@ -44,6 +47,8 @@ export const BUSINESSES: Business[] = [
     rating: 4.6,
     prepMinutes: 15,
     hours: { open: 7, close: 15 },
+    latitude: 34.0736,
+    longitude: -118.24,
     image: img('sunrise'),
     menu: [
       { id: 'sb-1', category: 'Pastries', name: 'Butter croissant', description: 'Baked fresh every morning.', price: 3.75 },
@@ -59,6 +64,8 @@ export const BUSINESSES: Business[] = [
     rating: 4.4,
     prepMinutes: 25,
     hours: { open: 11, close: 21 },
+    latitude: 34.0625,
+    longitude: -118.2381,
     image: img('goldenwok'),
     menu: [
       { id: 'gw-1', category: 'Mains', name: 'Kung pao chicken', description: 'Peanuts, chili, and scallion over rice.', price: 13.5 },
