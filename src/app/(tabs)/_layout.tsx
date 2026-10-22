@@ -1,40 +1,50 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { COLORS } from '@/constants/theme';
+import { useCart } from '@/context/cart-context';
 
-export default function TabLayout(){
-    return(
+export default function TabLayout() {
+  const { count } = useCart();
+
+  return (
     <Tabs
-          screenOptions={{
-            tabBarActiveTintColor: '#ffd33d',
-            tabBarInactiveTintColor: '#9aa0a6',
-            headerStyle: {
-                backgroundColor: '#25292e',
-            },
-            headerShadowVisible: false,
-            headerTintColor: '#fff',
-            tabBarStyle: {
-                backgroundColor: '#25292e',
-            },
-          }}
-        >
-            <Tabs.Screen 
-              name="index" 
-              options={{
-                title: 'Home',
-                tabBarIcon: ({ color, focused }) => (
-                    <Ionicons name={focused ? 'home-sharp': 'home-outline'} color={color} size={24} />
-                ),
-            }} 
-        />
-            <Tabs.Screen 
-              name="about" 
-              options={{
-                title: 'About',
-                tabBarIcon: ({ color, focused }) => (
-                  <Ionicons name={focused ? 'information-circle' : 'information-circle-outline'} color={color} size={24}/>
-                ),
-            }} 
-        />
+      screenOptions={{
+        tabBarActiveTintColor: COLORS.accent,
+        tabBarInactiveTintColor: COLORS.muted,
+        headerStyle: { backgroundColor: COLORS.bg },
+        headerShadowVisible: false,
+        headerTintColor: COLORS.text,
+        tabBarStyle: { backgroundColor: COLORS.bg },
+      }}>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? 'home-sharp' : 'home-outline'} color={color} size={24} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="cart"
+        options={{
+          title: 'Cart',
+          tabBarBadge: count > 0 ? count : undefined,
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? 'cart' : 'cart-outline'} color={color} size={24} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="about"
+        options={{
+          title: 'About',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? 'information-circle' : 'information-circle-outline'} color={color} size={24} />
+          ),
+        }}
+      />
     </Tabs>
-);}
+  );
+}
