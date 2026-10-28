@@ -42,7 +42,7 @@ export default function BusinessScreen() {
         contentContainerStyle={{ paddingBottom: showBar ? 96 : 24 }}
         ListHeaderComponent={
           <View>
-            <Image source={{ uri: business.image }} style={styles.hero} contentFit="cover" />
+            <Image source={business.image} style={styles.hero} contentFit="cover" />
             <View style={styles.info}>
               <Text style={styles.name}>{business.name}</Text>
               <Text style={styles.muted}>

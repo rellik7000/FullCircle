@@ -10,7 +10,7 @@ export default function BusinessCard({ business }: { business: Business }) {
   return (
     <Link href={{ pathname: '/business/[id]', params: { id: business.id } }} asChild>
       <Pressable style={styles.card}>
-        <Image source={{ uri: business.image }} style={styles.image} contentFit="cover" />
+        <Image source={business.image} style={styles.image} contentFit="cover" />
         <View style={styles.info}>
           <View style={styles.titleRow}>
             <Text style={styles.name}>{business.name}</Text>

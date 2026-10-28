@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 
 import TimeSlotPicker from '@/components/time-slot-picker';
 import { COLORS } from '@/constants/theme';
+import { useAuth } from '@/context/auth-context';
 import { useCart } from '@/context/cart-context';
 import { BUSINESSES } from '@/data/businesses';
 import { formatFullDay, formatPrice, formatTime, nextDays, pickupSlots } from '@/utils/helpers';
@@ -13,6 +14,7 @@ type PlacedOrder = { businessName: string; name: string; when: Date; total: numb
 export default function CheckoutScreen() {
   const router = useRouter();
   const { lines, businessId, subtotal, clear } = useCart();
+  const { signedIn, loading: authLoading } = useAuth();
   const business = BUSINESSES.find((b) => b.id === businessId);
 
   const days = useMemo(() => nextDays(7), []);
@@ -40,6 +42,20 @@ export default function CheckoutScreen() {
         <Text style={styles.body}>Total to pay at pickup: {formatPrice(placed.total)}</Text>
         <Pressable style={styles.cta} onPress={() => router.replace('/')}>
           <Text style={styles.ctaText}>Back to home</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (authLoading) return <View style={styles.container} />;
+
+  if (!signedIn) {
+    return (
+      <View style={[styles.container, styles.center]}>
+        <Text style={styles.title}>Sign in to place your order</Text>
+        <Text style={styles.body}>Your cart will be waiting for you.</Text>
+        <Pressable style={styles.cta} onPress={() => router.push('/sign-in')}>
+          <Text style={styles.ctaText}>Sign in</Text>
         </Pressable>
       </View>
     );
