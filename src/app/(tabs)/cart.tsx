@@ -1,18 +1,19 @@
 import { Link, useRouter } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+import PrimaryButton from '@/components/primary-button';
 import QtyStepper from '@/components/qty-stepper';
 import { COLORS } from '@/constants/theme';
 import { useCart } from '@/context/cart-context';
-import { BUSINESSES } from '@/data/businesses';
+import { useBusiness } from '@/lib/queries';
 import { formatPrice } from '@/utils/helpers';
 
 export default function CartScreen() {
   const router = useRouter();
-  const { lines, businessId, subtotal, addItem, decrement } = useCart();
-  const business = BUSINESSES.find((b) => b.id === businessId);
+  const { lines, businessId, subtotalCents, addItem, decrement } = useCart();
+  const { data: business } = useBusiness(businessId); // already cached from the menu screen
 
-  if (!business || lines.length === 0) {
+  if (!businessId || lines.length === 0) {
     return (
       <View style={[styles.container, styles.center]}>
         <Text style={styles.title}>Your cart is empty</Text>
@@ -25,7 +26,7 @@ export default function CartScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Order from {business.name}</Text>
+      <Text style={styles.title}>{business ? `Order from ${business.name}` : 'Your order'}</Text>
       <FlatList
         data={lines}
         keyExtractor={(l) => l.item.id}
@@ -33,11 +34,11 @@ export default function CartScreen() {
           <View style={styles.row}>
             <View style={styles.rowText}>
               <Text style={styles.name}>{line.item.name}</Text>
-              <Text style={styles.muted}>{formatPrice(line.item.price * line.qty)}</Text>
+              <Text style={styles.muted}>{formatPrice(line.item.priceCents * line.qty)}</Text>
             </View>
             <QtyStepper
               qty={line.qty}
-              onAdd={() => addItem(business.id, line.item)}
+              onAdd={() => addItem(businessId, line.item)}
               onRemove={() => decrement(line.item.id)}
             />
           </View>
@@ -46,11 +47,9 @@ export default function CartScreen() {
       <View style={styles.footer}>
         <View style={styles.totalRow}>
           <Text style={styles.name}>Subtotal</Text>
-          <Text style={styles.name}>{formatPrice(subtotal)}</Text>
+          <Text style={styles.name}>{formatPrice(subtotalCents)}</Text>
         </View>
-        <Pressable style={styles.cta} onPress={() => router.push('/checkout')}>
-          <Text style={styles.ctaText}>Choose pickup time</Text>
-        </Pressable>
+        <PrimaryButton label="Choose pickup time" onPress={() => router.push('/checkout')} />
       </View>
     </View>
   );
@@ -67,6 +66,4 @@ const styles = StyleSheet.create({
   muted: { color: COLORS.muted, fontSize: 14 },
   footer: { gap: 12, paddingTop: 12 },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  cta: { backgroundColor: COLORS.accent, borderRadius: 14, padding: 16, alignItems: 'center' },
-  ctaText: { color: COLORS.onAccent, fontSize: 16, fontWeight: '700' },
 });

@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useMemo, useReducer } from 'react';
 import { Alert, Platform } from 'react-native';
 
-import { MenuItem } from '@/data/businesses';
+import type { MenuItem } from '@/lib/types';
 
 export type CartLine = { item: MenuItem; qty: number };
 type State = { businessId: string | null; lines: CartLine[] };
@@ -40,7 +40,7 @@ type CartValue = {
   businessId: string | null;
   lines: CartLine[];
   count: number;
-  subtotal: number;
+  subtotalCents: number;
   addItem: (businessId: string, item: MenuItem) => void;
   decrement: (itemId: string) => void;
   clear: () => void;
@@ -76,7 +76,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       businessId: state.businessId,
       lines: state.lines,
       count: state.lines.reduce((n, l) => n + l.qty, 0),
-      subtotal: state.lines.reduce((sum, l) => sum + l.item.price * l.qty, 0),
+      subtotalCents: state.lines.reduce((sum, l) => sum + l.item.priceCents * l.qty, 0),
       addItem,
       decrement: (itemId) => dispatch({ type: 'decrement', itemId }),
       clear: () => dispatch({ type: 'clear' }),

@@ -23,7 +23,7 @@ export default function TimeSlotPicker({ days, dayIndex, onDayChange, slots, sel
       </ScrollView>
 
       {slots.length === 0 ? (
-        <Text style={styles.empty}>No pickup times left on this day. Choose another date.</Text>
+        <Text style={styles.empty}>Closed, or no pickup times left on this day. Choose another date.</Text>
       ) : (
         <View style={styles.grid}>
           {slots.map((s) => (

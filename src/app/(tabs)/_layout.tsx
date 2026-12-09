@@ -22,7 +22,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'home-sharp' : 'home-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'home-sharp' : 'home-outline'} color={color as string} size={24} />
           ),
         }}
       />
@@ -31,7 +31,7 @@ export default function TabLayout() {
         options={{
           title: 'Map',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'map' : 'map-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'map' : 'map-outline'} color={color as string} size={24} />
           ),
         }}
       />
@@ -41,19 +41,30 @@ export default function TabLayout() {
           title: 'Cart',
           tabBarBadge: count > 0 ? count : undefined,
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'cart' : 'cart-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'cart' : 'cart-outline'} color={color as string} size={24} />
           ),
         }}
       />
       <Tabs.Screen
-        name="about"
+        name="orders"
         options={{
-          title: 'About',
+          title: 'Orders',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'information-circle' : 'information-circle-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'receipt' : 'receipt-outline'} color={color as string} size={24} />
           ),
         }}
       />
+      <Tabs.Screen
+        name="account"
+        options={{
+          title: 'Account',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} color={color as string} size={24} />
+          ),
+        }}
+      />
+      {/* Tutorial leftover: the file still exists, but it no longer shows in the tab bar. */}
+      <Tabs.Screen name="about" options={{ href: null }} />
     </Tabs>
   );
 }
